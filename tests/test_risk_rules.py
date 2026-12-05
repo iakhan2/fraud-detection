@@ -66,3 +66,15 @@ def test_worst_case_profile_is_high_risk():
         "prior_chargebacks": 0,
     }
     assert label_risk(score_transaction(tx)) == "high"
+
+
+def test_failed_logins_add_risk():
+    assert _score(failed_logins_24h=5) == 20
+    assert _score(failed_logins_24h=2) == 10
+    assert _score(failed_logins_24h=1) == 0
+
+
+def test_amount_tiers_add_risk():
+    assert _score(amount_usd=1000) == 25
+    assert _score(amount_usd=500) == 10
+    assert _score(amount_usd=499.99) == 0
